@@ -85,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;
 td.u{direction:ltr;text-align:right;font-family:"Segoe UI",Tahoma,sans-serif}td .tag{font-size:12px;padding:2px 8px;border-radius:99px;background:#A58DFF33;color:var(--c1);white-space:nowrap}
 td .tag.scr{background:#33C6C633;color:var(--c2)}td .tag.tr{background:#F0A93E33;color:var(--c3)}
 td button{padding:6px 10px;font-size:13px}td.pwc{white-space:nowrap}td .pwin{width:150px;padding:6px 10px;font-size:14px}td .pw{direction:ltr;display:inline-block;font-family:"Segoe UI",Tahoma,sans-serif;min-width:96px;text-align:left}
-td.sub small{display:block;color:var(--mu);font-size:12px}td.sub select,td.sub input{width:auto;padding:6px 8px;font-size:13px;margin:2px 0}
+td.sub small,td.seen small{display:block;color:var(--mu);font-size:12px}td.seen{font-size:14px}td.seen .no{color:var(--mu);font-size:13px}td.sub select,td.sub input{width:auto;padding:6px 8px;font-size:13px;margin:2px 0}
 .st{font-size:13px;padding:2px 9px;border-radius:99px;white-space:nowrap}.st.ok{background:#3FCB8A26;color:var(--c6)}.st.warn{background:#F0A93E2E;color:var(--c3)}.st.bad{background:#FF738929;color:var(--c4)}.st.inf{background:#A58DFF26;color:var(--c1)}
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 .bar{position:sticky;bottom:12px;margin-top:16px;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--p2);border:1px solid var(--c3);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px #0008}
@@ -103,7 +103,7 @@ td small.d{display:block;color:var(--mu);font-size:12px;direction:ltr;text-align
 .try{margin-top:4px;font-size:12px;color:var(--c3)}.try button{padding:3px 8px;font-size:12px;margin-inline-start:6px}
 #devc h3{margin:18px 0 6px;font-size:16px}#lkcode{width:100%;height:120px;margin-top:8px;direction:ltr;font:12px/1.5 Consolas,monospace;background:var(--p2);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:8px}
 #lock{max-width:420px;margin:30px auto}#lock button{width:100%;margin-top:14px}
-@media(max-width:600px){thead{display:none}table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--ln);padding:10px 0}td{border:0;padding:3px 0}td.u{text-align:right}td.pwc{white-space:normal;display:flex;flex-wrap:wrap;gap:6px;align-items:center}td.pwc .pwin{flex:1 1 100%;width:100%}.card{padding:16px}header h1{font-size:20px}.bar{flex-direction:column;align-items:stretch}.bar .row{justify-content:stretch}.bar .row button{flex:1}}
+@media(max-width:600px){td.seen::before{content:"آخر ظهور: ";color:var(--mu);font-size:13px}thead{display:none}table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--ln);padding:10px 0}td{border:0;padding:3px 0}td.u{text-align:right}td.pwc{white-space:normal;display:flex;flex-wrap:wrap;gap:6px;align-items:center}td.pwc .pwin{flex:1 1 100%;width:100%}.card{padding:16px}header h1{font-size:20px}.bar{flex-direction:column;align-items:stretch}.bar .row{justify-content:stretch}.bar .row button{flex:1}}
 </style>
 </head><body><div class="wrap">
 
@@ -185,8 +185,8 @@ td small.d{display:block;color:var(--mu);font-size:12px;direction:ltr;text-align
 <div class="card" style="margin-top:14px">
   <h2>حسابات <span class="bn"></span> (<span id="cnt">0</span>)</h2>
   <div class="sum" id="sum"></div>
-  <p class="hint">لما ينتهي الاشتراك ينقفل الحساب وتظهر لصاحبه رسالة بيها رقمك حتى يتصل بيك. «تجديد» يضيف المدة من تاريخ الانتهاء (أو من اليوم إذا كان منتهي). حذف الحساب يمنع دخوله بعد ما ينحفظ التغيير.</p>
-  <table><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الاشتراك</th><th>كلمة المرور</th><th></th></tr></thead><tbody id="list"></tbody></table>
+  <p class="hint">لما ينتهي الاشتراك ينقفل الحساب وتظهر لصاحبه رسالة بيها رقمك حتى يتصل بيك. «تجديد» يضيف المدة من تاريخ الانتهاء (أو من اليوم إذا كان منتهي). حذف الحساب يمنع دخوله بعد ما ينحفظ التغيير.<br>«آخر ظهور» = آخر مرة كان الكتاب مفتوح ومتصل بالإنترنت (الوقت تقريبي بحدود ساعة).</p>
+  <table><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الاشتراك</th><th>آخر ظهور</th><th>كلمة المرور</th><th></th></tr></thead><tbody id="list"></tbody></table>
 </div>
 <div class="card" id="devc" style="margin-top:14px">
   <h2>📱 الأجهزة والجلسات — <span class="bn"></span></h2>
@@ -375,7 +375,7 @@ async function render() {
     const scell = e.a ? `<span class="st inf">دائم</span>` : renewing === e.i
       ? `<select id="rpl">${PLANS.filter((p) => !p.d).map((p) => `<option value="${p.v}">${p.l}</option>`).join('')}</select> <input id="rto" type="date"> <button data-rs="${e.i}">تجديد</button> <button class="ghost" data-x="1">إلغاء</button>`
       : `<span class="st ${s.c}">${s.t}</span> <button class="ghost" data-r="${e.i}">تجديد</button><small>${s.s}${e.tr ? ' · تجريبي' : ''}</small>`;
-    return `<tr><td>${esc(m.n)} ${e.a ? '<span class="tag">مدير</span>' : ''}${e.d ? '<span class="tag scr">شاشة</span>' : ''}${e.tr ? '<span class="tag tr">تجريبي</span>' : ''}</td><td class="u">${esc(m.u)}</td><td class="sub">${scell}</td><td class="pwc">${editing === e.i && !me ? ecell : pcell}</td><td>${me ? '<span style="color:var(--mu);font-size:13px">أنت</span>' : `<button class="danger" data-d="${e.i}">حذف</button>`}</td></tr>`; }).join('') || '<tr><td colspan="5" class="empty">لا توجد حسابات</td></tr>';
+    return `<tr><td>${esc(m.n)} ${e.a ? '<span class="tag">مدير</span>' : ''}${e.d ? '<span class="tag scr">شاشة</span>' : ''}${e.tr ? '<span class="tag tr">تجريبي</span>' : ''}</td><td class="u">${esc(m.u)}</td><td class="sub">${scell}</td><td class="seen" data-seen="${e.i}">${seenCell(e.i)}</td><td class="pwc">${editing === e.i && !me ? ecell : pcell}</td><td>${me ? '<span style="color:var(--mu);font-size:13px">أنت</span>' : `<button class="danger" data-d="${e.i}">حذف</button>`}</td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">لا توجد حسابات</td></tr>';
   const ent = (i) => b.U.u.find((x) => x.i === i);
   $$('[data-s]').forEach((x) => x.onclick = () => { const i = x.dataset.s; shown.has(i) ? shown.delete(i) : shown.add(i); render(); });
   $$('[data-c]').forEach((x) => x.onclick = async () => { const i = x.dataset.c, m = b.metas.get(i); x.textContent = (await copyText(credText(bk, m.n, m.u, pws.get(i), ent(i)))) ? 'انتسخت ✓' : 'تعذّر النسخ'; setTimeout(() => { x.textContent = 'نسخ الرسالة'; }, 2000); });
@@ -509,16 +509,33 @@ function uaText(ua) {
   const tv = /\bTV\b|SmartTV|AFT|BRAVIA/i.test(ua) ? ' (شاشة)' : '';
   return os + (br ? ' · ' + br : '') + tv;
 }
-function ago(ms) { const m = Math.round(ms / 6e4); if (m < 1) return 'هسه'; if (m < 60) return `قبل ${m} دقيقة`; const h = Math.round(m / 60); if (h < 24) return `قبل ${h} ساعة`; const d = Math.round(h / 24); return `قبل ${dayW(d)}`; }
+function ago(ms) { const m = Math.round(ms / 6e4); if (m < 1) return 'هسه'; if (m < 60) return `قبل ${m} دقيقة`; const h = Math.round(m / 60); if (h < 24) return `قبل ${h} ساعة`; const d = Math.floor(h / 24); return `قبل ${dayW(d)}`; }
 const fmtD = (t) => t ? new Date(t).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
 const ACTIVE_MS = 10 * 6e4;
-let lkData = null, lkBusy = false, lkFor = null;
+// آخر ظهور بتوقيت بغداد: «الخميس 24/12/2026 · 9:15 ص»
+function seenAt(t) {
+  if (!t) return '—';
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Baghdad', weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  const day = { Sun: 'الأحد', Mon: 'الاثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس', Fri: 'الجمعة', Sat: 'السبت' }[p.weekday], h = +p.hour;
+  return `${day} <bdi dir="ltr">${p.day}/${p.month}/${p.year}</bdi> · <bdi dir="ltr">${h % 12 || 12}:${p.minute}</bdi> ${h < 12 ? 'ص' : 'م'}`;
+}
+// خلية «آخر ظهور» بجدول الحسابات: أحدث ظهور للحساب من كل أجهزته
+function seenCell(id) {
+  if (!LK) return '<span class="no">—</span>';
+  if (lkFor !== CUR || !lkData) return `<span class="no">${lkBad === CUR ? 'تعذّر التحميل' : 'جارِ التحميل…'}</span>`;
+  const t = Math.max(0, ...lkData.sessions.filter((x) => x.id === id).map((x) => x.t || 0)), now = lkData.now || Date.now();
+  if (!t) return '<span class="no">ماكو ظهور مسجّل</span>';
+  const on = now - t < ACTIVE_MS;
+  return `<span class="dot ${on ? 'on' : ''}"></span>${on ? '<b style="color:var(--c6)">نشط الآن</b>' : ago(now - t)}<small>${seenAt(t)}</small>`;
+}
+const seenDraw = () => $$('[data-seen]').forEach((x) => { x.innerHTML = seenCell(x.dataset.seen); });
+let lkData = null, lkBusy = false, lkFor = null, lkBad = null;
 async function lkLoad() {
   if (!LK || !B || lkBusy || $('#bookUi').hidden) return;
   lkBusy = true; const r0 = CUR, r = await jsonp(LK.u, { op: 'list', book: r0, key: LK.k }); lkBusy = false;
-  if (r0 !== CUR) return;
-  if (!r.ok) { msg($('#lkm'), lkErr(r)); return; }
-  lkData = r; lkFor = r0; if ($('#lkm').classList.contains('bad')) $('#lkm').textContent = ''; lkRender();
+  if (r0 !== CUR) { lkLoad(); return; }
+  if (!r.ok) { msg($('#lkm'), lkErr(r)); lkBad = r0; seenDraw(); return; }
+  lkData = r; lkFor = r0; lkBad = null; seenDraw(); if ($('#lkm').classList.contains('bad')) $('#lkm').textContent = ''; lkRender();
 }
 function lkDraw(load) {
   $('#lkSetup').hidden = !!LK; $('#lkMain').hidden = !LK; if (lkNote) { msg($('#lkm'), lkNote, true); lkNote = ''; } else if (!$('#lkm').classList.contains('bad') || LK) $('#lkm').textContent = '';
@@ -539,7 +556,7 @@ function lkRender() {
   $('#lkSum').innerHTML = `<span class="st ok">نشط الآن ${all.filter(act).length}</span><span class="st inf">أجهزة مربوطة ${all.length}</span><span class="st bad">محظور ${d.blocked.length}</span>`;
   $('#lkList').innerHTML = list.map((x) => {
     const on = act(x), tr = x.try && now - x.try.t < 864e5 ? `<div class="try">⚠️ محاولة دخول من جهاز ثاني (${esc(uaText(x.try.ua))}${x.try.ip ? ' · <span dir="ltr">' + esc(x.try.ip) + '</span>' : ''}) ${ago(now - x.try.t)}<button class="danger" data-lb2="${esc(x.try.d)}" data-li="${esc(x.id)}">حظر ذاك الجهاز</button></div>` : '';
-    return `<tr><td>${lkWho(x.id, x.l)}${x.x ? ' <span class="tag">مدير</span>' : ''}${tr}</td><td>${esc(uaText(x.ua))}<small class="d">${x.ip ? esc(x.ip) + ' · ' : ''}#${esc(String(x.d).slice(0, 6))}</small></td><td><span class="dot ${on ? 'on' : ''}"></span>${on ? '<b style="color:var(--c6)">نشط الآن</b>' : ago(now - (x.t || 0))}<small class="d">أول دخول ${fmtD(x.f)}</small></td><td class="pwc"><button class="ghost" data-lk="${esc(x.d)}" data-li="${esc(x.id)}">تسجيل خروج</button> <button class="danger" data-lb="${esc(x.d)}" data-li="${esc(x.id)}">حذف وحظر</button></td></tr>`;
+    return `<tr><td>${lkWho(x.id, x.l)}${x.x ? ' <span class="tag">مدير</span>' : ''}${tr}</td><td>${esc(uaText(x.ua))}<small class="d">${x.ip ? esc(x.ip) + ' · ' : ''}#${esc(String(x.d).slice(0, 6))}</small></td><td><span class="dot ${on ? 'on' : ''}"></span>${on ? '<b style="color:var(--c6)">نشط الآن</b>' : ago(now - (x.t || 0))}<small style="display:block;color:var(--mu);font-size:12px">${seenAt(x.t)}</small><small class="d">أول دخول ${fmtD(x.f)}</small></td><td class="pwc"><button class="ghost" data-lk="${esc(x.d)}" data-li="${esc(x.id)}">تسجيل خروج</button> <button class="danger" data-lb="${esc(x.d)}" data-li="${esc(x.id)}">حذف وحظر</button></td></tr>`;
   }).join('') || `<tr><td colspan="4" class="empty">${$('#lkAct').checked ? 'ماكو جلسات نشطة هسه' : 'ماكو أجهزة مسجّلة لهذا الكتاب بعد (تظهر لما يفتح أحد الكتاب)'}</td></tr>`;
   $('#lkBn').textContent = d.blocked.length;
   $('#lkBlk').innerHTML = d.blocked.slice().sort((a, b) => (b.t || 0) - (a.t || 0)).map((x) => `<tr><td>${lkWho(x.id, x.l)}</td><td>${esc(uaText(x.ua))}<small class="d">${x.ip ? esc(x.ip) + ' · ' : ''}#${esc(String(x.d).slice(0, 6))}</small></td><td><small class="d" style="font-size:13px">${fmtD(x.t)}</small></td><td><button data-lu="${esc(x.d)}">رفع الحظر</button></td></tr>`).join('') || '<tr><td colspan="4" class="empty">ماكو أجهزة محظورة</td></tr>';
